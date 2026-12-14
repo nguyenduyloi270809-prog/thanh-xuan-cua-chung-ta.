@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh xuân của chúng ta 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff8f3;color:#755c56;
+ font-family:'Quicksand',sans-serif;text-align:center;
+}
+.hero{
+ min-height:100vh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:25px;
+ background:linear-gradient(140deg,#fff1ed,#fce3e8,#fff8ef);
+}
+h1{
+ font-family:'Dancing Script',cursive;font-size:clamp(42px,8vw,75px);
+ color:#b77d83;margin:15px 0;
+}
+.subtitle{letter-spacing:3px;font-size:12px}
+.envelope{
+ margin:35px auto;width:220px;height:145px;
+ background:#e8aeb5;position:relative;cursor:pointer;
+ border-radius:5px;box-shadow:0 12px 30px #c68d8d55;
+ display:flex;align-items:center;justify-content:center;
+ transition:.4s;
+}
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:110px solid transparent;
+ border-right:110px solid transparent;
+ border-top:85px solid #f5cbd0;
+}
+.envelope span{z-index:2;font-size:35px}
+.envelope:hover{transform:translateY(-8px)}
+button{
+ border:0;background:#c98d98;color:white;
+ padding:13px 28px;border-radius:30px;
+ font-family:inherit;font-weight:700;cursor:pointer;
+ box-shadow:0 5px 15px #c98d9850;
+}
+#letter{display:none;padding:65px 20px;max-width:900px;margin:auto}
+.section-title{
+ font-family:'Dancing Script',cursive;font-size:42px;color:#b77d83;
+}
+.message{
+ background:#fff;border:1px solid #f1d9d6;
+ border-radius:18px;padding:30px;margin:25px auto;
+ line-height:2;max-width:700px;
+ box-shadow:0 8px 30px #d9b8b833;
+}
+#gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:20px;margin:35px 0;
+}
+.photo{
+ background:white;padding:10px 10px 25px;
+ box-shadow:0 5px 18px #bba3a344;
+ transform:rotate(-2deg);
+ transition:.3s;
+}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo:hover{transform:rotate(0) scale(1.04)}
+.photo img{width:100%;height:220px;object-fit:cover}
+.upload{margin:25px auto;padding:20px;border:2px dashed #deb9bb;border-radius:15px}
+input{max-width:100%;margin:12px}
+footer{padding:55px 15px;background:#f8e7e5}
+footer h2{font-family:'Dancing Script';font-size:38px;color:#b77d83}
+.heart{position:fixed;top:-30px;animation:fall 6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="cover">
+ <div class="subtitle">A LITTLE MEMORY OF OUR YOUTH</div>
+ <h1>Thanh xuân của chúng ta</h1>
+ <p>Một chút kỷ niệm, một chút thương nhớ...</p>
+ <div class="envelope" onclick="openLetter()">
+  <span>💌</span>
+ </div>
+ <button onclick="openLetter()">MỞ THIỆP KỶ YẾU</button>
+ <p style="font-size:12px;margin-top:25px">Made with love ♡</p>
+</section>
+
+<main id="letter">
+ <p class="subtitle">GỬI NHỮNG NGƯỜI TỚ ĐÃ TỪNG GẶP</p>
+ <h1>Gửi thanh xuân...</h1>
+
+ <div class="message">
+  Có những ngày tưởng chừng bình thường,<br>
+  nhưng sau này lại trở thành những ngày đáng nhớ nhất.<br><br>
+  Cảm ơn vì chúng ta đã gặp nhau,<br>
+  đã cùng cười, cùng học, cùng trưởng thành.<br><br>
+  Mai này mỗi người một con đường,<br>
+  mong rằng chúng ta vẫn luôn nhớ về nhau<br>
+  và nhớ về những năm tháng tuyệt đẹp này. ♡
+ </div>
+
+ <h2 class="section-title">Our Memories 📷</h2>
+ <p>Những khoảnh khắc chẳng thể nào quên</p>
+
+ <div class="upload">
+  <p>🌷 Thêm những bức ảnh kỷ yếu của chúng ta</p>
+  <input type="file" id="files" accept="image/*" multiple>
+  <p style="font-size:12px">Bạn có thể chọn nhiều ảnh cùng lúc.</p>
+ </div>
+
+ <div id="gallery"></div>
+
+ <div class="message">
+  <h2 class="section-title">Dear friends</h2>
+  Thanh xuân không kéo dài mãi mãi,<br>
+  nhưng những kỷ niệm đẹp sẽ luôn ở lại.<br>
+  Chúc chúng ta sau này đều trở thành<br>
+  phiên bản hạnh phúc nhất của chính mình! 💗
+ </div>
+</main>
+
+<footer id="end" style="display:none">
+ <h2>Cảm ơn vì đã là một phần thanh xuân của nhau!</h2>
+ <p>Hẹn gặp lại ở một ngày thật đẹp nhé. 🌸</p>
+ <p>Forever young ♡</p>
+</footer>
+
+<script>
+function openLetter(){
+ document.getElementById('cover').style.display='none';
+ document.getElementById('letter').style.display='block';
+ document.getElementById('end').style.display='block';
+ window.scrollTo(0,0);
+}
+
+document.getElementById('files').addEventListener('change',function(e){
+ const gallery=document.getElementById('gallery');
+ [...e.target.files].forEach(file=>{
+  if(!file.type.startsWith('image/'))return;
+  const reader=new FileReader();
+  reader.onload=function(event){
+   const card=document.createElement('div');
+   card.className='photo';
+   const img=document.createElement('img');
+   img.src=event.target.result;
+   img.alt='Kỷ niệm thanh xuân';
+   card.appendChild(img);
+   gallery.appendChild(card);
+  };
+  reader.readAsDataURL(file);
+ });
+});
+
+setInterval(()=>{
+ const heart=document.createElement('div');
+ heart.className='heart';
+ heart.textContent=['♡','🌸','💕','✿'][Math.floor(Math.random()*4)];
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.fontSize=(15+Math.random()*15)+'px';
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+},700);
+</script>
+</body>
+</html>
